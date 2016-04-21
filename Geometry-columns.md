@@ -1,0 +1,3 @@
+One example is in Manifold this is a binary "Geom" that is like [Well-known-binary](https://en.wikipedia.org/wiki/Well-known_text#Well-known_binary) or [Well-known-text](https://en.wikipedia.org/wiki/Well-known_text) but also includes the full projection metadata. 
+
+Microsoft Access can store WKB and this can be used by GDAL to specify an attribute-first table with underlying complex geometry. This approach is also used in the package [manifoldr](https://github.com/mdsumner/manifoldr) to transfer Drawing data directly into R.  This is easy to do with any database, but many have less raw interfaces for doing it. The real power lies in the ability to run SQL on the "Geometry" value, however it is stored, so it can be coerced to different flavours of WKB or WKT. 
