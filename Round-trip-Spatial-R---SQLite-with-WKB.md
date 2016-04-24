@@ -78,3 +78,6 @@ SpatialPolygonsDataFrame(wkb::readWKB(dx$wkb), dplyr::select(dx, -wkb) %>% as.da
 ## min values  : Australia,   AS 
 ## max values  :    Guyana,   GY
 ```
+
+
+This approach is used in the [manifoldr](https://github.com/mdsumner/manifoldr) package to read drawing layers from Manifold sources via ODBC. 
