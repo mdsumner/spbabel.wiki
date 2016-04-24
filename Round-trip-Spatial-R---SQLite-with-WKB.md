@@ -1,10 +1,3 @@
----
-title: "Round-trip Spatial R / SQLite with WKB"
-author: "Michael Sumner"
-date: "25 April 2016"
-output: html_document
----
-
 
 The possibility of serializing and de-serializing from WKB seems under-used in R. Here we create a simple table with R's Spatial geometry stored as WKB in SQLite. In a real DB, this column format can be created a native "Geometry type" with SQL functions (in Manifold it is CGeomWKB, and PostGIS I believe it is ST_AsBinary). 
 
