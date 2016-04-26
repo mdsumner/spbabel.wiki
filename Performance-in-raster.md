@@ -24,7 +24,7 @@ cells <- sample(ncell(r), 1e6)
 #   0.17    0.00    0.17 
 ```
 
-# pre-cacing cells for buffer extract
+# pre-caching cells for buffer extract
 
 ```R
 library(raster)
@@ -45,31 +45,38 @@ b <- brick(r)
 ## if we need to do this many times, it makes sense to cache the cell numbers, 
 ## and tidy up from list-form
 library(dplyr)
+## this takes a while, function of n-points and buffer size
 celldf <- bind_rows(lapply(extract(r, pts, buffer = 0.9, cellnumbers = TRUE), 
                            function(x) data_frame(cell = x[,"cell"])), .id = "ptid")
 
 ## extract on RasterBrick is faster with raw cells than it is with RasterLayer
+## (I have reported to R Hijmans)
 system.time({extract(b, celldf$cell)})
 #user  system elapsed 
 #0.03    0.00    0.03 
 
 ## That should be fast enough to apply to a long time series of rasters read in in a loop, or a single big stack or brick on file. file.copy(
- 
- a <- writeRaster(b, sprintf("%s.grd", tempfile())) 
- lresult <- vector("list", 1000)
+
+a <- writeRaster(b, sprintf("%s.grd", tempfile())) 
+lresult <- vector("list", 1000)
 system.time({
-for (i in seq_along(lresult)) {
-  ## simulate the process of loading from 1000 different files
-  df <- celldf
-  df$val <- extract(brick(filename(a)) * rnorm(1), celldf$cell)
-  lresult[[i]] <- df
-}
+  for (i in seq_along(lresult)) {
+    ## simulate the process of loading from 1000 different files
+    df <- celldf
+    df$val <- extract(brick(filename(a)) * rnorm(1), celldf$cell)
+    lresult[[i]] <- df %>% group_by(ptid) %>% summarize(val = mean(val))
+  }
 })
 #user  system elapsed 
-#62.54    9.11   71.74 
+#216.43    7.44  225.95 
 
 ## back to dplyr for summarizing
 d <- bind_rows(lresult, .id = "iteration")
+
+## pick an iteration to visualize
+r0 <- setValues(r, NA_real_)
+r0[cellFromXY(r0, pts[(d %>% filter(iteration == 100))$ptid, ])] <- (d %>% filter(iteration == 100))$val
+
 ```
 
 
