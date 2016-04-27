@@ -15,7 +15,8 @@ library(spbabel)
 ## convert the fastshp table to spbabel form (basicaly fortify form)
 ## note there's no information about "island" vs "hole" in fastshp
 county_sp <- x %>% as_data_frame() %>% 
-  transmute(object_ = id, branch_ = part, island_ = is.numeric(object_), x_ = x, y_ = y) %>% 
+  transmute(object_ = id, branch_ = part, 
+            island_ = is.numeric(object_), x_ = x, y_ = y) %>% 
   spFromTable(attr_tab = d)
 
 ## google("us county") tells me that Delaware has only 3 counties
@@ -29,9 +30,8 @@ d  %>% group_by(STATEFP)  %>% summarize(n = n())  %>% filter(n == 3)
 ##    (fctr) (int)
 ## 1      10     3
 ## 2      78     3
-```
 
-```r
+
 ## plots to make sure all is well
 plot(subset(county_sp, STATEFP == 10))
 text(coordinates(county_sp), lab = county_sp$NAME )
