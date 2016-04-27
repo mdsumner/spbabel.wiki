@@ -2,7 +2,7 @@
 
 We can read the geometry-only data with [fastshp](https://github.com/s-u/fastshp), read the attribute data with `foreign` and put it back together as an `sp` object using `spFromTable`. 
 
-```r
+```R
 shpfile <- "tl_2015_us_county.shp"
 dbffile <- "tl_2015_us_county.dbf"
 
@@ -22,9 +22,7 @@ county_sp <- x %>% as_data_frame() %>%
 ## (https://en.wikipedia.org/wiki/List_of_United_States_counties_and_county_equivalents)
 ## but dplyr tells me two states have only 3
 d  %>% group_by(STATEFP)  %>% summarize(n = n())  %>% filter(n == 3)
-```
 
-```
 ## Source: local data frame [2 x 2]
 ## 
 ##   STATEFP     n
@@ -37,22 +35,15 @@ d  %>% group_by(STATEFP)  %>% summarize(n = n())  %>% filter(n == 3)
 ## plots to make sure all is well
 plot(subset(county_sp, STATEFP == 10))
 text(coordinates(county_sp), lab = county_sp$NAME )
-```
 
-![plot of chunk unnamed-chunk-1](unnamed-chunk-1-1.png)
-
-```r
 plot(subset(county_sp, STATEFP == 78))
 text(coordinates(county_sp), lab = county_sp$NAME )
 ```
 
-![plot of chunk unnamed-chunk-1](unnamed-chunk-1-2.png)
 
 ```r
 county_sp
-```
 
-```
 ## class       : SpatialPolygonsDataFrame 
 ## features    : 3233 
 ## extent      : -179.2311, 179.8597, -14.60181, 71.44106  (xmin, xmax, ymin, ymax)
